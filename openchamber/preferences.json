@@ -92,11 +92,15 @@
       ]
     },
     "recentModels": {
-      "updatedAt": 1796290328920,
+      "updatedAt": 1796290659864,
       "value": [
         {
           "providerID": "openai",
           "modelID": "gpt-6.2-sol"
+        },
+        {
+          "providerID": "openai",
+          "modelID": "gpt-6.2-astra-fast"
         },
         {
           "providerID": "deepseek",
@@ -104,21 +108,134 @@
         },
         {
           "providerID": "openai",
-          "modelID": "gpt-6.1-sol"
-        },
-        {
-          "providerID": "opencode",
-          "modelID": "big-pickle"
+          "modelID": "gpt-6.2-astra"
         },
         {
           "providerID": "openai",
-          "modelID": "gpt-6-astra"
+          "modelID": "gpt-6.1-sol"
         }
       ]
     },
     "hiddenModels": {
-      "updatedAt": 1794328185899,
-      "value": []
+      "updatedAt": 1796030884431,
+      "value": [
+        {
+          "providerID": "openai",
+          "modelID": "gpt-6.1-terra"
+        },
+        {
+          "providerID": "openai",
+          "modelID": "gpt-6.1-terra-fast"
+        },
+        {
+          "providerID": "openai",
+          "modelID": "gpt-6.1-sol-fast"
+        },
+        {
+          "providerID": "openai",
+          "modelID": "gpt-6-astra-fast"
+        },
+        {
+          "providerID": "openai",
+          "modelID": "gpt-6-astra"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemini-4-hydrogen"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemini-4-carbon"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemini-4-argon"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemini-3.8-flash"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemini-3.7-flash"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemini-flash-latest"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemini-robotics-er-2-preview"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemini-3.5-flash-lite"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemini-flash-lite-latest"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemini-3.6-flash"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemini-3.5-flash"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemini-3.1-flash-lite"
+        },
+        {
+          "providerID": "google",
+          "modelID": "deep-research-max-preview-04-2026"
+        },
+        {
+          "providerID": "google",
+          "modelID": "deep-research-preview-04-2026"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemma-4-31b-it"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemma-4-26b-a4b-it"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemini-3.1-pro-preview-customtools"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemini-3.1-pro-preview"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemini-pro-latest"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemini-3-flash-preview"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemini-2.5-computer-use-preview-10-2025"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemini-2.5-flash-lite"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemini-2.5-pro"
+        },
+        {
+          "providerID": "google",
+          "modelID": "gemini-2.5-flash"
+        }
+      ]
     },
     "collapsedModelProviders": {
       "updatedAt": 1793167768972,
@@ -244,8 +361,12 @@
       }
     },
     "sidebarSections": {
-      "updatedAt": 1794657337881,
+      "updatedAt": 1795611653890,
       "value": [
+        {
+          "kind": "builtin",
+          "id": "pages"
+        },
         {
           "kind": "builtin",
           "id": "chats"
@@ -253,27 +374,6 @@
         {
           "kind": "builtin",
           "id": "pinned"
-        },
-        {
-          "kind": "custom",
-          "id": "smw4k7bwcb1vu",
-          "name": "等我处理",
-          "grouping": "time",
-          "filter": {
-            "states": [
-              "needs-answer",
-              "unread"
-            ],
-            "work": [],
-            "pins": [],
-            "kinds": [],
-            "links": [],
-            "projectIds": [],
-            "activity": "any",
-            "text": []
-          },
-          "claims": false,
-          "hideWhenEmpty": true
         },
         {
           "kind": "custom",
@@ -287,11 +387,13 @@
             "kinds": [],
             "links": [],
             "projectIds": [
-              "path_L2hvbWUvYXp1cmljZS9GaWxlcy9fZmZ4aXYvaWNleGl2LWRi",
+              "path_L2hvbWUvYXp1cmljZS9GaWxlcy9fZmZ4aXYvaWNleGl2LWFwcA",
               "path_L2hvbWUvYXp1cmljZS9GaWxlcy9fZmZ4aXYvaWNleGl2LWRhdGE",
+              "path_L2hvbWUvYXp1cmljZS9GaWxlcy9fZmZ4aXYvaWNleGl2LXJlbmRlcmVy",
+              "path_L2hvbWUvYXp1cmljZS9GaWxlcy9fZmZ4aXYvaWNleGl2LWRi",
               "path_L2hvbWUvYXp1cmljZS9GaWxlcy9fZmZ4aXYvaWNleGl2LW1hcmtldA",
-              "path_L2hvbWUvYXp1cmljZS9GaWxlcy9fZmZ4aXYvRGFsYW11ZFBsdWdpbnM",
               "path_L2hvbWUvYXp1cmljZS9GaWxlcy9fZmZ4aXYvaWNleGl2LmdpdGh1Yi5pbw",
+              "path_L2hvbWUvYXp1cmljZS9GaWxlcy9fZmZ4aXYvRGFsYW11ZFBsdWdpbnM",
               "path_L2hvbWUvYXp1cmljZS9GaWxlcy9fZmZ4aXYveGl2LWNvbXBhbmlvbg",
               "path_L2hvbWUvYXp1cmljZS9GaWxlcy9zYWt1cmEtYm90",
               "path_L2hvbWUvYXp1cmljZS9GaWxlcy9fZmZ4aXYvZW9yemVh"
@@ -336,6 +438,10 @@
     "tableCellWrap": {
       "updatedAt": 1794652744282,
       "value": true
+    },
+    "sidebarSessionBatchSize": {
+      "updatedAt": 1795611626435,
+      "value": 5
     }
   }
 }
