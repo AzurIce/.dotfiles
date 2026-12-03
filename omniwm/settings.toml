@@ -314,6 +314,11 @@ bundleId = "com.apple.finder"
 id = "346D8C0A-2A1E-41D3-9B47-2095C5BC4739"
 layout = "float"
 
+[[appRules]]
+bundleId = "io.github.clash-verge-rev.clash-verge-rev"
+id = "DEB2B437-7E4E-4557-90CC-7CF0DC862E4F"
+layout = "float"
+
 [[hotkeys]]
 binding = "Unassigned"
 id = "toggleScratchpad.1"
