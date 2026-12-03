@@ -29,6 +29,25 @@
 在做文档修改或整理时，永远不要使用历史沿革性表述（Log 性质的文档除外），尽可能
 保持简明与高信息密度，保证精准、高效。
 
+## 离屏 Chromium / 截图
+
+在宿主机上运行 `Xvfb` 时，必须显式指定高位 display（例如 `:99`；已占用时另选），不要用不指定 display 的 `Xvfb -displayfd …`。在 Hyprland 禁用 XWayland 抽象套接字的会话中，自动选屏会尝试 `:0`，可能覆盖并在退出时删除桌面正在用的 `/tmp/.X11-unix/X0`。必须自动选屏时，隔离 `/tmp` 和网络命名空间，不要与桌面共享 X11 套接字。
+
+Hyprland 下 `WAYLAND_DISPLAY` 一直在环境里，Chromium 默认 `--ozone-platform-hint=auto`，
+只设 `DISPLAY=:99` 不会走 Xvfb——窗口会直接弹到当前桌面。跑离屏截图必须同时做三件事：
+
+```bash
+Xvfb :99 -screen 0 1440x1600x24 -nolisten tcp &
+env -u WAYLAND_DISPLAY -u EGL_PLATFORM DISPLAY=:99 \
+  chromium --ozone-platform=x11 --class=capture-chromium ...
+```
+
+- `--ozone-platform=x11` 是关键的兜底：即使 `WAYLAND_DISPLAY` 没清掉也不会连到桌面。
+- `--class=capture-chromium` 配合 Hyprland 的 `capture-chromium-hide` 规则，万一连上了也只进
+  `special:capture`，不占工作区。
+- WebGPU 预览不能用 `--headless`（画布空白），必须 Xvfb + 非 headless，加
+  `--enable-unsafe-webgpu --enable-features=Vulkan --use-angle=vulkan`。
+
 ## 资源约束
 
 本机 32 核但内存有限（~29GB），跑 cargo 测试/基准（尤其含 wgpu、bevy 等重依赖

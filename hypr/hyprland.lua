@@ -488,6 +488,16 @@ hl.window_rule({
   workspace = "4 silent", -- 显示名称为 3（Win+3）
 })
 
+-- 离屏截图用的 Chromium（--class=capture-chromium）。正常情况下它跑在独立的
+-- Xvfb 上，Hyprland 看不到；这条规则只兜底 Wayland 误连的情况，让它直接进
+-- special:capture，不抢当前工作区。见 ~/.agents/AGENTS.md「离屏 Chromium」。
+hl.window_rule({
+  name      = "capture-chromium-hide",
+  match     = { class = "capture-chromium" },
+  workspace = "special:capture silent",
+  float     = true,
+})
+
 -- Scratch 终端：藏在 special:scratch，win+Space 切换显示/收回
 hl.window_rule({
   name      = "kitty-scratch",
