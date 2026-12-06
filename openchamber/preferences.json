@@ -95,16 +95,16 @@
       "updatedAt": 1796457630882,
       "value": [
         {
+          "providerID": "deepseek",
+          "modelID": "deepseek-flash"
+        },
+        {
           "providerID": "openai",
           "modelID": "gpt-6.2-sol"
         },
         {
           "providerID": "omlx",
           "modelID": "Qwen3.8-27B-Uncensored-Code-Splash"
-        },
-        {
-          "providerID": "deepseek",
-          "modelID": "deepseek-flash"
         },
         {
           "providerID": "openai",
@@ -254,8 +254,13 @@
       "value": []
     },
     "lastSelectedModel": {
+<<<<<<< Updated upstream
       "updatedAt": 1796402439318,
       "value": "omlx/Qwen3.8-27B-Uncensored-Code-Splash"
+=======
+      "updatedAt": 1796293986656,
+      "value": "openai/gpt-6.2-sol"
+>>>>>>> Stashed changes
     },
     "recentEfforts": {
       "updatedAt": 1796291858258,
