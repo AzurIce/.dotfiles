@@ -92,15 +92,15 @@
       ]
     },
     "recentModels": {
-      "updatedAt": 1796290659864,
+      "updatedAt": 1796457630882,
       "value": [
         {
           "providerID": "openai",
           "modelID": "gpt-6.2-sol"
         },
         {
-          "providerID": "openai",
-          "modelID": "gpt-6.2-astra-fast"
+          "providerID": "omlx",
+          "modelID": "Qwen3.8-27B-Uncensored-Code-Splash"
         },
         {
           "providerID": "deepseek",
@@ -108,11 +108,11 @@
         },
         {
           "providerID": "openai",
-          "modelID": "gpt-6.2-astra"
+          "modelID": "gpt-6.2-astra-fast"
         },
         {
           "providerID": "openai",
-          "modelID": "gpt-6.1-sol"
+          "modelID": "gpt-6.2-astra"
         }
       ]
     },
@@ -254,11 +254,11 @@
       "value": []
     },
     "lastSelectedModel": {
-      "updatedAt": 1796290218327,
-      "value": "deepseek/deepseek-flash"
+      "updatedAt": 1796402439318,
+      "value": "omlx/Qwen3.8-27B-Uncensored-Code-Splash"
     },
     "recentEfforts": {
-      "updatedAt": 1796289844816,
+      "updatedAt": 1796291858258,
       "value": {
         "deepseek/deepseek-flash": [
           "default"
@@ -279,6 +279,9 @@
         ],
         "openai/gpt-6.2-sol": [
           "default"
+        ],
+        "openai/gpt-6.2-astra-fast": [
+          "max"
         ]
       }
     },
@@ -353,11 +356,13 @@
       "value": true
     },
     "lastUsedEfforts": {
-      "updatedAt": 1796289844816,
+      "updatedAt": 1796402450298,
       "value": {
         "openai/gpt-6.1-sol": null,
         "deepseek/deepseek-flash": null,
-        "openai/gpt-6.2-sol": null
+        "openai/gpt-6.2-sol": null,
+        "openai/gpt-6.2-astra-fast": "max",
+        "omlx/Qwen3.8-27B-Uncensored-Code-Splash": null
       }
     },
     "sidebarSections": {

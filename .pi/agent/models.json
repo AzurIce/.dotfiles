@@ -7,7 +7,7 @@
     "stepfun": {
       "baseUrl": "https://api.stepfun.com/step_plan/v1",
       "api": "openai-completions",
-      "apiKey": "$STEP_FUN_API_KEY",
+      "apiKey": "$STEP_API_KEY",
       "compat": {
         "supportsStore": false,
         "supportsDeveloperRole": false,
@@ -28,8 +28,11 @@
             "xhigh": null,
             "max": null
           },
-          "input": ["text", "image"],
-          "contextWindow": 1000000,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1024000,
           "maxTokens": 65536,
           "cost": {
             "input": 7,
@@ -38,6 +41,75 @@
             "cacheWrite": 0
           }
         },
+        {
+          "id": "step-5",
+          "name": "Step 5",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1024000,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 7,
+            "output": 20,
+            "cacheRead": 0.35,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "step-3.7-flash",
+          "name": "Step 3.7 Flash",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": null,
+            "max": null
+          },
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 262144,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 0.2,
+            "output": 1.15,
+            "cacheRead": 0.04,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "step-router-v1",
+          "name": "Step Router V1 (auto)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 262144,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "supportsReasoningEffort": false
+          }
+        }
       ]
     },
     "lmstudio": {
@@ -104,5 +176,27 @@
         }
       ]
     },
+    "qwen-token-plan-individual": {
+      "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+      "apiKey": "$QWEN_API_KEY",
+      "models": [
+        {
+          "id": "glm-5.4",
+          "name": "GLM-5.4",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 202752,
+          "maxTokens": 16384,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    }
   }
 }
