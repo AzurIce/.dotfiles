@@ -332,6 +332,7 @@ hl.config({
     enable_swallow            = true,
     swallow_regex             = "",
     focus_on_activate         = true,
+    render_unfocused_fps      = 60,
   }
 })
 
@@ -419,6 +420,14 @@ hl.window_rule({
   match     = { class = "clash-verge" },
   float     = true,
   workspace = "10",
+})
+
+-- FF14（Wine 原生 Wayland）：切到其他工作区时继续派发帧回调，
+-- 避免 Vulkan FIFO 阻塞主线程导致玩家乐器演奏卡顿或切回掉线。
+hl.window_rule({
+  name             = "ffxiv-render-unfocused",
+  match            = { class = "^ffxiv_dx11\\.exe$" },
+  render_unfocused = true,
 })
 
 hl.window_rule({

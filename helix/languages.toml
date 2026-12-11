@@ -1,3 +1,6 @@
+# Jai's tree-sitter grammar is user-built with `hx --grammar fetch/build`.
+use-grammars = { only = [ "jai" ] }
+
 [[language]]
 name = "rust"
 
@@ -26,3 +29,24 @@ config.preview.background.enabled = true
 config.preview.background.args = [
   "--data-plane-host=127.0.0.1:0", "--invert-colors=never", "--open"]
 # config.exportPdf = "onSave"
+
+# Start Helix from the Jacket dev shell so jailsp and jaifmt are on PATH.
+[language-server.jailsp]
+command = "jailsp"
+args = [ "--stdio" ]
+
+[[grammar]]
+name = "jai"
+source = { git = "https://github.com/constantitus/tree-sitter-jai", rev = "3f8ee754d6531a1672d9e36cd54e81580fcec02c" }
+
+[[language]]
+name = "jai"
+scope = "source.jai"
+injection-regex = "jai"
+file-types = [ "jai" ]
+roots = [ "jacket.toml" ]
+comment-token = "//"
+block-comment-tokens = { start = "/*", end = "*/" }
+indent = { tab-width = 4, unit = "    " }
+language-servers = [ "jailsp" ]
+auto-format = true
