@@ -2,7 +2,7 @@
 [profiles]
 
 [profiles.default]
-center = ["active-window"]
+center = []
 leading = ["omniwm", "workspaces", "scratchpads"]
 trailing = ["media", "system-stats"]
 

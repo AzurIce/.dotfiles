@@ -1220,7 +1220,7 @@ id = "toggleShellWidget.workspaces"
 [[workspaces]]
 displayName = "~"
 id = "AD36F001-C57E-41A5-AC1D-DF5249D007F0"
-layoutType = "dwindle"
+layoutType = "niri"
 name = "1"
 
 [workspaces.monitorAssignment]
