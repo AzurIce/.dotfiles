@@ -327,12 +327,17 @@ hl.config({
   misc = {
     disable_hyprland_logo     = true,
     always_follow_on_dnd      = true,
-    layers_hog_keyboard_focus = true,
     animate_manual_resizes    = false,
     enable_swallow            = true,
     swallow_regex             = "",
     focus_on_activate         = true,
     render_unfocused_fps      = 60,
+  }
+})
+
+hl.config({
+  layers = {
+    layers_hog_keyboard_focus = true,
   }
 })
 
@@ -404,6 +409,29 @@ hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set +5%"), { locke
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), { locked = true, repeating = true })
 hl.bind("Print", hl.dsp.exec_cmd("grimblast copy area"))
 
+-- Voxtype push-to-talk (按住 SUPER + D 录音，松开转写并粘贴；录音中按 Esc 取消)
+-- 通过独立 submap + release/ignore_mods 监听 D / Super_L / Super_R 任意一方松开，
+-- 避免先松开 SUPER 再松开 D 时常规 release 绑定漏触发导致录音卡住。
+local function stopVoxtype()
+  hl.dispatch(hl.dsp.submap("reset"))
+  hl.exec_cmd("voxtype record stop")
+end
+
+hl.bind(mainMod .. " + D", function()
+  hl.exec_cmd("voxtype record start")
+  hl.dispatch(hl.dsp.submap("voxtype_recording"))
+end)
+
+hl.define_submap("voxtype_recording", function()
+  hl.bind("D", stopVoxtype, { release = true, ignore_mods = true })
+  hl.bind("Super_L", stopVoxtype, { release = true, ignore_mods = true })
+  hl.bind("Super_R", stopVoxtype, { release = true, ignore_mods = true })
+  hl.bind("Escape", function()
+    hl.dispatch(hl.dsp.submap("reset"))
+    hl.exec_cmd("voxtype record cancel")
+  end, { ignore_mods = true })
+end)
+
 
 ----------------------
 ---- WINDOW RULES ----
@@ -432,8 +460,8 @@ hl.window_rule({
 
 hl.window_rule({
   name            = "steam-app",
-  match           = { class = "steam_app_" },
-  confine_pointer = true
+  match           = { class = "steam_app_.*", fullscreen = true },
+  confine_pointer = true,
 })
 
 -- 终末旅途（Unity）：被 tiling 压成竖条后画面停在旧尺寸、点击也失效。
