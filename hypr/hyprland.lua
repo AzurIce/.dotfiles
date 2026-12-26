@@ -45,7 +45,6 @@ hl.monitor({
 
 hl.env("LIBVA_DRIVER_NAME", "nvidia")
 hl.env("XDG_SESSION_TYPE", "wayland")
--- hl.env("WLR_NO_HARDWARE_CURSORS", "1")
 hl.env("no_proxy", "localhost,127.0.0.1")
 hl.env("NIXOS_OZONE_WL", "1")
 -- unset on Wayland; Fcitx uses input-method-v2 frontend instead
@@ -64,7 +63,6 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("noctalia")
   -- 预启动 scratch 终端，class 需与 kitty-scratch window rule 匹配
   hl.exec_cmd("kitty --class kitty-scratch")
-  -- hl.exec_cmd("hyprpaper")
   -- hl.exec_cmd("awww-daemon")
   hl.exec_cmd("fcitx5")
   hl.exec_cmd("clash-verge")
@@ -356,6 +354,9 @@ hl.bind("ALT + Space", hl.dsp.exec_cmd("rofi -show drun"))
 
 hl.bind(mainMod .. "+ SHIFT + V",
   hl.dsp.exec_cmd("clipvault list | rofi -dmenu -display-columns 2 | clipvault get | wl-copy"))
+-- 将剪贴板纯文本换行符转为 Windows CRLF（供 Wine Wayland / FF14 粘贴多行宏）
+hl.bind(mainMod .. " + ALT + V",
+  hl.dsp.exec_cmd('python3 "$HOME/.config/hypr/clip-crlf.py"'))
 -- hl.bind("CTRL + SHIFT + S",     hl.dsp.exec_cmd("wayshot - -g | satty --filename - --fullscreen"))
 hl.bind("CTRL + SHIFT + S", hl.dsp.exec_cmd("wayshot - -g | wl-copy"))
 hl.bind("CTRL + SHIFT + A", hl.dsp.exec_cmd("wl-paste | satty --filename -"))
@@ -407,7 +408,6 @@ hl.bind("XF86AudioMute", hl.dsp.exec_cmd("noctalia msg volume-mute"), { locked =
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("noctalia msg mic-mute"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set +5%"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), { locked = true, repeating = true })
-hl.bind("Print", hl.dsp.exec_cmd("grimblast copy area"))
 
 -- Voxtype push-to-talk (按住 SUPER + D 录音，松开转写并粘贴；录音中按 Esc 取消)
 -- 通过独立 submap + release/ignore_mods 监听 D / Super_L / Super_R 任意一方松开，
