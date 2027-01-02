@@ -1,0 +1,34 @@
+{
+  "route": {
+    "rules": [
+      {
+        "domain": ["macmini.tail6b415c.ts.net"],
+        "action": "resolve",
+        "server": "dns-hosts"
+      },
+      {
+        "ip_is_private": true,
+        "action": "route",
+        "outbound": "DIRECT"
+      },
+      {
+        "domain": ["macmini.tail6b415c.ts.net"],
+        "action": "route",
+        "outbound": "DIRECT"
+      },
+      { "domain_suffix": ["1fichier.com"], "action": "route", "outbound": "DIRECT" },
+      { "domain_suffix": ["steamserver.net"], "action": "route", "outbound": "DIRECT" },
+      { "domain_suffix": ["ff14.sdo.com"], "action": "route", "outbound": "DIRECT" },
+      { "domain_suffix": ["sdo.com"], "action": "route", "outbound": "DIRECT" },
+      { "domain_suffix": ["steam.cyngaa.com"], "action": "route", "outbound": "DIRECT" },
+      { "domain_suffix": ["steam.clngaa.com"], "action": "route", "outbound": "DIRECT" },
+      { "domain_suffix": ["steamcontent.com"], "action": "route", "outbound": "DIRECT" },
+      { "domain_suffix": ["cs.steampowered.com"], "action": "route", "outbound": "DIRECT" },
+      { "domain_suffix": ["yingxiong.com"], "action": "route", "outbound": "DIRECT" },
+      { "domain_suffix": ["cas.sdo.com"], "action": "route", "outbound": "DIRECT" },
+      { "process_name": ["QQ"], "action": "route", "outbound": "DIRECT" }
+    ],
+    "auto_detect_interface": true,
+    "default_domain_resolver": { "server": "dns-cn" }
+  }
+}

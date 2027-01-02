@@ -1,0 +1,10 @@
+{
+  "services": [
+    {
+      "type": "api",
+      "tag": "api",
+      "listen": "127.0.0.1",
+      "listen_port": 9098
+    }
+  ]
+}
